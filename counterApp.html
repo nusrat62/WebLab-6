@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Counter App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      text-align: center;
+    }
+    #count {
+      font-size: 48px;
+      margin: 20px 0;
+      color: red;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Counter App</h2>
+  <div id="count">0</div>
+  <button onclick="decrement()">Decrement</button>
+  <button onclick="increment()">Increment</button>
+  <script>
+    let count = 0;
+    const countDisplay = document.getElementById("count");
+    function updateColor() {
+      if (count > 0) {
+        countDisplay.style.color = "green";
+      } else {
+        countDisplay.style.color = "red";
+      }
+    }
+    function increment() {
+      count = count + 1;
+      countDisplay.textContent = count;
+      updateColor();
+    }
+    function decrement() {
+      if (count > 0) {
+        count = count - 1;
+      }
+      countDisplay.textContent = count;
+      updateColor();
+    }
+  </script>
+</body>
+</html>
